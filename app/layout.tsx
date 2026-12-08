@@ -4,7 +4,7 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const base = process.env.PREVIEW_EXPORT === "1" ? "/pa-uc-proto" : "";
+const base = process.env.PREVIEW_EXPORT === "1" ? "/pa-uc-system" : "";
 
 export const metadata: Metadata = {
   title: "PA - UC Benefits Portal",

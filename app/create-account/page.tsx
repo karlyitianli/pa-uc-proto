@@ -2,7 +2,7 @@ import CreateAccountForm from "@/components/CreateAccountForm";
 import PhotoCarousel from "@/components/PhotoCarousel";
 
 const base =
-  process.env.PREVIEW_EXPORT === "1" ? "/pa-uc-proto" : "";
+  process.env.PREVIEW_EXPORT === "1" ? "/pa-uc-system" : "";
 
 const slides = [
   {

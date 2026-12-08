@@ -2,7 +2,7 @@ import Logo from "@/components/Logo";
 import SignInForm from "@/components/SignInForm";
 import PhotoCarousel from "@/components/PhotoCarousel";
 
-const base = process.env.PREVIEW_EXPORT === "1" ? "/pa-uc-proto" : "";
+const base = process.env.PREVIEW_EXPORT === "1" ? "/pa-uc-system" : "";
 
 const slides = [
   {

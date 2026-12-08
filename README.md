@@ -1,4 +1,4 @@
-# pa-uc-proto
+# pa-uc-system
 
 A redesign of Pennsylvania's unemployment compensation system.
 
