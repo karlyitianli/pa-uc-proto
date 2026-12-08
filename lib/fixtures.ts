@@ -9,7 +9,7 @@ export type Claimant = {
 export const users: Claimant[] = [
   {
     username: "demo",
-    password: "uncomplicate",
+    password: "test",
     fullName: "Karl Li",
     claimStatus: "Active claim - weeks 3 of 26",
   },
