@@ -19,7 +19,7 @@ function PasswordInput({ className, ...props }: React.ComponentProps<"input">) {
         type="button"
         onClick={() => setVisible((v) => !v)}
         aria-label={visible ? "Hide password" : "Show password"}
-        className="absolute right-1.5 bottom-0 flex h-6 w-8 items-center justify-center rounded text-[#5C5C5C] transition-colors outline-none hover:text-[#1A1A1A] focus-visible:text-[#0F7EE8]"
+        className="absolute right-1.5 bottom-2 flex h-6 w-8 items-center justify-center rounded text-[#5C5C5C] transition-colors outline-none hover:text-[#1A1A1A] focus-visible:text-[#0F7EE8]"
       >
         {visible ? <EyeSlash size={20} weight="regular" /> : <Eye size={20} weight="regular" />}
       </button>
