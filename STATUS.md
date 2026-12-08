@@ -4,7 +4,7 @@ Updated: Dec 8, 2026
 
 ## Done
 - Photo carousel on auth pages: 3 slides (capitol, capitol facade, Susquehanna sunset) with mouthwash-style frosted dot pill, active dot expands + 5s progress fill, hover-pause, reduced-motion safe; pointer drag/swipe both ways (64px threshold, subtle image tracking), loops infinitely
-- Password visibility toggle (phosphor eye icon) on password fields via PasswordInput primitive (components/ui/password-input.tsx); eye bottom-anchored per Figma (24 top / 0 bottom / 6 right on a 48px field; prototype field is h-10 40px so bottom-anchored puts it at 16 top)
+- Password visibility toggle (phosphor eye icon) on password fields via PasswordInput primitive (components/ui/password-input.tsx); eye bottom-anchored per Figma (16 top / 0 bottom / 6 right on the 40px field, 32x24 hit area). Diagnosis Dec 8: the password input rendered inline-level inside its relative wrapper, so the input's mt-2 counted into the wrapper (48px) and the bottom-anchored eye landed at 24 top; input is now block-level inside the wrapper so the wrapper hugs the 40px field and the eye lands at 16 top
 - Dashboard tweaks per Karl (Dec 8): dummy user is Karl (KL / Karl Li / claim #E-12345678), Uncomplicate wordmark dropped (keystone logo only), date above 'Welcome back, Karl'
 - App shell (components/AppShell.tsx): global left side nav on shadcn primitives + Phosphor icons (@phosphor-icons/react dist/ssr), Uncomplicate branding, user/claim footer, sign-out; dashboard home built out (next-action certify card, claim status, upcoming payment, quick actions, recent activity)
 - Inter font stack with system fallback (shadcn init had dropped the font family)
