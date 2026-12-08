@@ -22,3 +22,20 @@ weekly certifications, appeal navigation, and the path back to work.
 
 Open an issue or start a discussion. Design work lives in Figma; links and
 context land here.
+
+## Prototype
+
+Next.js + TypeScript + Tailwind. The sign-in page follows the Figma design
+("PA UC System", Landing, Sign-in, Dashboard page) with the real system's
+screens kept as the before-picture.
+
+```
+npm install
+npm run dev
+```
+
+Demo credentials (dummy data in `lib/fixtures.ts`): username `demo`,
+password `uncomplicate`. Signing in routes to the dashboard stub.
+
+The capitol photo is licensed stock; swap it for the shot in the Figma file
+when the design is finalized.
