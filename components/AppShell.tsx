@@ -55,7 +55,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <div className="border-t border-[#E4E7EC] px-3 py-3">
           <div className="flex items-center gap-3 px-1">
             <div className="flex size-9 items-center justify-center rounded-full bg-[#0F7EE8]/10 text-[13px] font-semibold text-[#0F7EE8]">
-              JM
+              KL
             </div>
             <div className="min-w-0 flex-1 leading-tight">
               <p className="truncate text-[13px] font-medium text-[#1A1A1A]">Karl Li</p>
