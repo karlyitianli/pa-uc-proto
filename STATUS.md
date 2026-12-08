@@ -3,7 +3,8 @@
 Updated: Dec 8, 2026
 
 ## Done
-- Password visibility toggle (phosphor eye icon) on password fields via PasswordInput primitive (components/ui/password-input.tsx)
+- Password visibility toggle (phosphor eye icon) on password fields via PasswordInput primitive (components/ui/password-input.tsx); eye bottom-anchored per Figma (24 top / 0 bottom / 6 right on a 48px field; prototype field is h-10 40px so bottom-anchored puts it at 16 top)
+- Dashboard tweaks per Karl (Dec 8): dummy user is Karl (KL / Karl Li / claim #E-12345678), Uncomplicate wordmark dropped (keystone logo only), date above 'Welcome back, Karl'
 - App shell (components/AppShell.tsx): global left side nav on shadcn primitives + Phosphor icons (@phosphor-icons/react dist/ssr), Uncomplicate branding, user/claim footer, sign-out; dashboard home built out (next-action certify card, claim status, upcoming payment, quick actions, recent activity)
 - Inter font stack with system fallback (shadcn init had dropped the font family)
 - shadcn/ui adopted: components.json + Button/Input/Label/Checkbox primitives in components/ui/, theme tokens in app/globals.css mapped to the shipped palette (blue #0F7EE8 primary, green #2A9D63 success variant, borders #D0D5DD/#E4E7EC, error #B42318, radius 4px); sign-in + create-account migrated onto the primitives, visuals unchanged
