@@ -35,3 +35,4 @@ Target app: 17 routes.
 - fsh.org Engineer - Client posting review (careers page read blocked)
 
 Deploy notes: static export must ship a .nojekyll file on gh-pages or GitHub's Jekyll step hides _next/ assets (404 CSS/JS, unstyled pages). Worktree deploy: copy out/* then touch .nojekyll before committing.
+- Demo credentials: demo / test (was demo / uncomplicate)
