@@ -67,7 +67,6 @@ export default function SignInForm() {
         </a>
       </p>
 
-      <hr className="mt-4 border-[#E4E7EC]" />
 
       <Button asChild variant="success" className="mt-4 w-full text-[16px]">
         <Link href="/create-account/">Create account</Link>
