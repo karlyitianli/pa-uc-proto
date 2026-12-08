@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { PasswordInput } from "@/components/ui/password-input";
 
 export default function SignInForm() {
   const router = useRouter();
@@ -50,7 +51,7 @@ export default function SignInForm() {
       <Label htmlFor="password" className="mt-[22px] font-normal text-[16px] text-[#4A4A4A]">
         Password
       </Label>
-      <Input id="password" name="password" type="password" autoComplete="current-password" className="mt-2" />
+      <PasswordInput id="password" name="password" autoComplete="current-password" className="mt-2" />
 
       <Label htmlFor="remember" className="mt-4 font-normal text-[15px] text-[#5C5C5C]">
         <Checkbox id="remember" name="remember" defaultChecked className="size-5 rounded" />

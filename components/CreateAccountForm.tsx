@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 
 type Errors = Partial<Record<"firstName" | "lastName" | "email" | "password" | "confirm", string>>;
 
@@ -104,10 +105,9 @@ export default function CreateAccountForm() {
       <Label htmlFor="password" className="mt-[22px] font-normal text-[16px] text-[#4A4A4A]">
         Password
       </Label>
-      <Input
+      <PasswordInput
         id="password"
         name="password"
-        type="password"
         autoComplete="new-password"
         className="mt-2"
         {...inputProps("password")}
@@ -120,10 +120,9 @@ export default function CreateAccountForm() {
       <Label htmlFor="confirm" className="mt-[22px] font-normal text-[16px] text-[#4A4A4A]">
         Confirm password
       </Label>
-      <Input
+      <PasswordInput
         id="confirm"
         name="confirm"
-        type="password"
         autoComplete="new-password"
         className="mt-2"
         {...inputProps("confirm")}
