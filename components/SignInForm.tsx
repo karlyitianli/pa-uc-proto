@@ -38,7 +38,7 @@ export default function SignInForm() {
 
   return (
     <form onSubmit={onSubmit} className="w-[320px] max-w-full">
-      <h1 className="text-[26px] font-medium text-[#1A1A1A]">Sign in</h1>
+      <h1 className="text-[26px] font-medium text-[#1A1A1A] text-center">Sign in</h1>
 
       <label htmlFor="username" className="mt-[50px] block text-[16px] text-[#4A4A4A]">
         Username
