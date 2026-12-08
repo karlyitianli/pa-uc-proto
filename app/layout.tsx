@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const base = process.env.PREVIEW_EXPORT === "1" ? "/pa-uc-proto" : "";
+
 export const metadata: Metadata = {
-  title: "pa-uc · Uncomplicate",
+  title: "PA - UC Benefits Portal",
   description: "A redesign of Pennsylvania's unemployment compensation system.",
+  icons: {
+    icon: [
+      { url: `${base}/favicon.ico`, sizes: "48x48" },
+      { url: `${base}/li-icon.svg`, type: "image/svg+xml" },
+    ],
+    apple: `${base}/apple-touch-icon.png`,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
