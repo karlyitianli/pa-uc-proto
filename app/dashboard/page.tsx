@@ -26,8 +26,8 @@ const ACTIVITY = [
 export default function Dashboard() {
   return (
     <AppShell>
-      <h1 className="text-[26px] font-medium text-[#1A1A1A]">Welcome back, Jordan</h1>
-      <p className="mt-1 text-[14px] text-[#5C5C5C]">Tuesday, December 8</p>
+      <p className="text-[14px] text-[#5C5C5C]">Tuesday, December 8</p>
+      <h1 className="mt-1 text-[26px] font-medium text-[#1A1A1A]">Welcome back, Karl</h1>
 
       <section className="mt-6 rounded border border-[#0F7EE8]/25 bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
