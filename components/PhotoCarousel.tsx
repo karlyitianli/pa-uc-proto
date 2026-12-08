@@ -100,7 +100,7 @@ export default function PhotoCarousel({ slides }: { slides: Slide[] }) {
       })}
 
       {/* Dot pill styled after mouthwash.studio's ssr-carousel-dots */}
-      <div className="pointer-events-none absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-4 rounded-[0.6rem] bg-black/10 p-[0.8rem] backdrop-blur-2xl">
+      <div className="pointer-events-none absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2.5 rounded-full bg-black/10 p-2 backdrop-blur-2xl">
         {slides.map((slide, i) => {
           const isActive = i === active;
           return (
@@ -110,10 +110,10 @@ export default function PhotoCarousel({ slides }: { slides: Slide[] }) {
               aria-label={`Go to image ${i + 1}`}
               aria-current={isActive || undefined}
               onClick={() => setActive(i)}
-              className={`pointer-events-auto relative h-[0.8rem] overflow-hidden rounded-full transition-all duration-300 ${
+              className={`pointer-events-auto relative h-2 overflow-hidden rounded-full transition-all duration-300 ${
                 isActive
-                  ? "w-[2.5rem] bg-white/40"
-                  : "w-[0.8rem] bg-white/90 hover:bg-white"
+                  ? "w-6 bg-white/40"
+                  : "w-2 bg-white/90 hover:bg-white"
               }`}
             >
               {isActive && !reducedMotion && !isDragging && (
