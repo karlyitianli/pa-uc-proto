@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
-const inputCls =
-  "h-10 w-full rounded border border-[#D0D5DD] bg-white px-3 text-[15px] text-[#1A1A1A] outline-none focus:border-[#0F7EE8] focus:ring-2 focus:ring-[#0F7EE8]/20";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 type Errors = Partial<Record<"firstName" | "lastName" | "email" | "password" | "confirm", string>>;
 
@@ -45,8 +45,15 @@ export default function CreateAccountForm() {
 
   const fieldError = (key: keyof Errors) =>
     errors[key] ? (
-      <p className="mt-1.5 text-[13px] text-[#B42318]">{errors[key]}</p>
+      <p id={`${key}-error`} className="mt-1.5 text-[13px] text-[#B42318]">
+        {errors[key]}
+      </p>
     ) : null;
+
+  const inputProps = (key: keyof Errors) => ({
+    "aria-invalid": Boolean(errors[key]) || undefined,
+    "aria-describedby": errors[key] ? `${key}-error` : undefined,
+  });
 
   return (
     <form onSubmit={onSubmit} className="w-[320px] max-w-full" noValidate>
@@ -54,75 +61,78 @@ export default function CreateAccountForm() {
 
       <div className="mt-[34px] grid grid-cols-2 gap-3">
         <div>
-          <label htmlFor="firstName" className="block text-[16px] text-[#4A4A4A]">
+          <Label htmlFor="firstName" className="font-normal text-[16px] text-[#4A4A4A]">
             First name
-          </label>
-          <input
+          </Label>
+          <Input
             id="firstName"
             name="firstName"
             autoComplete="given-name"
-            className={`${inputCls} mt-2`}
+            className="mt-2"
+            {...inputProps("firstName")}
           />
           {fieldError("firstName")}
         </div>
         <div>
-          <label htmlFor="lastName" className="block text-[16px] text-[#4A4A4A]">
+          <Label htmlFor="lastName" className="font-normal text-[16px] text-[#4A4A4A]">
             Last name
-          </label>
-          <input
+          </Label>
+          <Input
             id="lastName"
             name="lastName"
             autoComplete="family-name"
-            className={`${inputCls} mt-2`}
+            className="mt-2"
+            {...inputProps("lastName")}
           />
           {fieldError("lastName")}
         </div>
       </div>
 
-      <label htmlFor="email" className="mt-[22px] block text-[16px] text-[#4A4A4A]">
+      <Label htmlFor="email" className="mt-[22px] font-normal text-[16px] text-[#4A4A4A]">
         Email
-      </label>
-      <input
+      </Label>
+      <Input
         id="email"
         name="email"
         type="email"
         autoComplete="email"
-        className={`${inputCls} mt-2`}
+        className="mt-2"
+        {...inputProps("email")}
       />
       {fieldError("email")}
 
-      <label htmlFor="password" className="mt-[22px] block text-[16px] text-[#4A4A4A]">
+      <Label htmlFor="password" className="mt-[22px] font-normal text-[16px] text-[#4A4A4A]">
         Password
-      </label>
-      <input
+      </Label>
+      <Input
         id="password"
         name="password"
         type="password"
         autoComplete="new-password"
-        className={`${inputCls} mt-2`}
+        className="mt-2"
+        {...inputProps("password")}
       />
-      <p className="mt-1.5 text-[13px] text-[#5C5C5C]">At least 8 characters.</p>
+      <p id="password-hint" className="mt-1.5 text-[13px] text-[#5C5C5C]">
+        At least 8 characters.
+      </p>
       {fieldError("password")}
 
-      <label htmlFor="confirm" className="mt-[22px] block text-[16px] text-[#4A4A4A]">
+      <Label htmlFor="confirm" className="mt-[22px] font-normal text-[16px] text-[#4A4A4A]">
         Confirm password
-      </label>
-      <input
+      </Label>
+      <Input
         id="confirm"
         name="confirm"
         type="password"
         autoComplete="new-password"
-        className={`${inputCls} mt-2`}
+        className="mt-2"
+        {...inputProps("confirm")}
       />
       {fieldError("confirm")}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="mt-[26px] h-10 w-full rounded bg-[#2A9D63] text-[16px] font-medium text-white transition-colors hover:bg-[#238a56] disabled:opacity-60"
-      >
+      <Button type="submit" variant="success" disabled={pending} className="mt-[26px] w-full text-[16px]">
         {pending ? "Creating account..." : "Create account"}
-      </button>
+      </Button>
 
       <p className="mt-4 text-center text-[15px] text-[#5C5C5C]">
         Already have an account?{" "}
