@@ -3,6 +3,7 @@
 Updated: Dec 8, 2026
 
 ## Done
+- App shell (components/AppShell.tsx): global left side nav on shadcn primitives + Phosphor icons (@phosphor-icons/react dist/ssr), Uncomplicate branding, user/claim footer, sign-out; dashboard home built out (next-action certify card, claim status, upcoming payment, quick actions, recent activity)
 - Inter font stack with system fallback (shadcn init had dropped the font family)
 - shadcn/ui adopted: components.json + Button/Input/Label/Checkbox primitives in components/ui/, theme tokens in app/globals.css mapped to the shipped palette (blue #0F7EE8 primary, green #2A9D63 success variant, borders #D0D5DD/#E4E7EC, error #B42318, radius 4px); sign-in + create-account migrated onto the primitives, visuals unchanged
 - Sign-in page prototype from Figma (node 44-245), dummy-data auth, dashboard stub
@@ -19,7 +20,7 @@ Target app: 17 routes.
 
 ## Milestones
 - [x] M1 · Auth screens on shadcn (sign-in, create-account)
-- [ ] M2 · App shell: global left side nav + dashboard home (claim status, next action, upcoming payment)
+- [x] M2 · App shell: global left side nav + dashboard home (claim status, next action, upcoming payment)
 - [ ] M3 · Weekly certification: list + stepped wizard + result (highest-frequency screen; exercises tables, checkboxes, steppers, error states)
 - [ ] M4 · File a new claim: break the registration mega-form into steps (eligibility → personal → work history → wages → review → confirmation)
 - [ ] M5 · Claim detail + payments
