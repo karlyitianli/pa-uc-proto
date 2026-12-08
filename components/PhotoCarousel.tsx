@@ -1,15 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Slide = { src: string; alt: string };
 
 const SLIDE_DURATION_MS = 5000;
+const DRAG_THRESHOLD_PX = 64;
 
 export default function PhotoCarousel({ slides }: { slides: Slide[] }) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [dragPaused, setDragPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [dragX, setDragX] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const startX = useRef(0);
+  const paused = hoverPaused || dragPaused;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,22 +34,59 @@ export default function PhotoCarousel({ slides }: { slides: Slide[] }) {
     return () => clearTimeout(t);
   }, [active, paused, reducedMotion, slides.length]);
 
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    setIsDragging(true);
+    startX.current = e.clientX;
+    setDragPaused(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    setDragX(e.clientX - startX.current);
+  };
+
+  const endDrag = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    if (dragX <= -DRAG_THRESHOLD_PX) {
+      setActive((i) => (i + 1) % slides.length);
+    } else if (dragX >= DRAG_THRESHOLD_PX) {
+      setActive((i) => (i - 1 + slides.length) % slides.length);
+    }
+    setDragX(0);
+    setDragPaused(false);
+  };
+
   return (
     <div
-      className="relative h-full w-full overflow-hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      className="relative h-full w-full touch-pan-y select-none overflow-hidden"
+      style={{ cursor: isDragging ? "grabbing" : "grab" }}
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
+      onFocus={() => setHoverPaused(true)}
+      onBlur={() => setHoverPaused(false)}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
     >
       {slides.map((slide, i) => (
         <img
           key={slide.src}
           src={slide.src}
           alt={slide.alt}
+          draggable={false}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
             i === active ? "opacity-100" : "opacity-0"
           }`}
+          style={{
+            transform:
+              i === active && dragX !== 0 ? `translateX(${dragX}px)` : undefined,
+            transition: isDragging
+              ? "opacity 700ms"
+              : "opacity 700ms, transform 300ms ease-out",
+          }}
           loading={i === 0 ? "eager" : "lazy"}
         />
       ))}
@@ -65,7 +108,7 @@ export default function PhotoCarousel({ slides }: { slides: Slide[] }) {
                   : "w-[0.8rem] bg-white/90 hover:bg-white"
               }`}
             >
-              {isActive && !reducedMotion && (
+              {isActive && !reducedMotion && !isDragging && (
                 <span
                   key={active}
                   className="carousel-fill absolute inset-0 rounded-full bg-white"
