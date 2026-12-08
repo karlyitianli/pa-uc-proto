@@ -1,4 +1,23 @@
 import CreateAccountForm from "@/components/CreateAccountForm";
+import PhotoCarousel from "@/components/PhotoCarousel";
+
+const base =
+  process.env.PREVIEW_EXPORT === "1" ? "/pa-uc-proto" : "";
+
+const slides = [
+  {
+    src: `${base}/capitol.jpg`,
+    alt: "The Pennsylvania State Capitol in Harrisburg under a blue sky",
+  },
+  {
+    src: `${base}/capitol-facade.jpg`,
+    alt: "Front facade and dome of the Pennsylvania State Capitol",
+  },
+  {
+    src: `${base}/susquehanna-sunset.jpg`,
+    alt: "Sunset over the Susquehanna River bridges in Harrisburg",
+  },
+];
 import Logo from "@/components/Logo";
 
 export default function CreateAccount() {
@@ -18,11 +37,7 @@ export default function CreateAccount() {
 
       <section className="relative hidden lg:block">
         {/* Photo: Pennsylvania State Capitol, Harrisburg (user photo) */}
-        <img
-          src={`${process.env.PREVIEW_EXPORT === "1" ? "/pa-uc-proto" : ""}/capitol.jpg`}
-          alt="The Pennsylvania State Capitol in Harrisburg under a blue sky"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <PhotoCarousel slides={slides} />
       </section>
     </main>
   );

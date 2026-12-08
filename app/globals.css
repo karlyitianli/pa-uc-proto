@@ -130,3 +130,23 @@
     @apply font-sans;
     }
 }
+@keyframes carousel-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.carousel-fill {
+  transform-origin: left;
+  animation: carousel-fill 5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
