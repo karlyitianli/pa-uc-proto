@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import Link from "next/link";
 import { users } from "@/lib/fixtures";
 
 const inputCls =
@@ -76,12 +77,12 @@ export default function SignInForm() {
 
       <hr className="mt-4 border-[#E4E7EC]" />
 
-      <button
-        type="button"
-        className="mt-4 h-10 w-full rounded bg-[#2A9D63] text-[16px] font-medium text-white transition-colors hover:bg-[#238a56]"
+      <Link
+        href="/create-account/"
+        className="mt-4 flex h-10 w-full items-center justify-center rounded bg-[#2A9D63] text-[16px] font-medium text-white transition-colors hover:bg-[#238a56]"
       >
         Create account
-      </button>
+      </Link>
 
       {error ? <p className="mt-4 text-center text-[14px] text-[#B42318]">{error}</p> : null}
     </form>
