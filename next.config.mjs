@@ -2,7 +2,7 @@
 const isPreview = process.env.PREVIEW_EXPORT === "1";
 
 const nextConfig = {
-  ...(isPreview ? { output: "export", basePath: "/pa-uc-preview" } : {}),
+  ...(isPreview ? { output: "export", basePath: "/pa-uc-proto" } : {}),
   trailingSlash: true,
   images: { unoptimized: true },
 };
