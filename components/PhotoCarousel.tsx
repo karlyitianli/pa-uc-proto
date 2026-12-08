@@ -58,6 +58,9 @@ export default function PhotoCarousel({ slides }: { slides: Slide[] }) {
     setDragPaused(false);
   };
 
+  const n = slides.length;
+  const neighbor = dragX < 0 ? (active + 1) % n : (active - 1 + n) % n;
+
   return (
     <div
       className="relative h-full w-full touch-pan-y select-none overflow-hidden"
@@ -71,25 +74,30 @@ export default function PhotoCarousel({ slides }: { slides: Slide[] }) {
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
     >
-      {slides.map((slide, i) => (
-        <img
-          key={slide.src}
-          src={slide.src}
-          alt={slide.alt}
-          draggable={false}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-            i === active ? "opacity-100" : "opacity-0"
-          }`}
-          style={{
-            transform:
-              i === active && dragX !== 0 ? `translateX(${dragX}px)` : undefined,
-            transition: isDragging
-              ? "opacity 700ms"
-              : "opacity 700ms, transform 300ms ease-out",
-          }}
-          loading={i === 0 ? "eager" : "lazy"}
-        />
-      ))}
+      {slides.map((slide, i) => {
+        const isActive = i === active;
+        const isNeighbor = isDragging && dragX !== 0 && i === neighbor;
+        return (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            draggable={false}
+            className={`absolute inset-0 h-full w-full object-cover ${
+              isActive || isNeighbor ? "opacity-100" : "opacity-0"
+            }`}
+            style={{
+              zIndex: isActive ? 10 : undefined,
+              transform:
+                isActive && dragX !== 0 ? `translateX(${dragX}px)` : undefined,
+              transition: isDragging
+                ? "opacity 150ms"
+                : "opacity 700ms, transform 300ms ease-out",
+            }}
+            loading={i === 0 ? "eager" : "lazy"}
+          />
+        );
+      })}
 
       {/* Dot pill styled after mouthwash.studio's ssr-carousel-dots */}
       <div className="pointer-events-none absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 items-center gap-4 rounded-[0.6rem] bg-black/10 p-[0.8rem] backdrop-blur-2xl">

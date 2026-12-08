@@ -12,7 +12,7 @@ function PasswordInput({ className, ...props }: React.ComponentProps<"input">) {
     <div className="relative">
       <Input
         type={visible ? "text" : "password"}
-        className={cn("pr-11", className)}
+        className={cn("block pr-11", className)}
         {...props}
       />
       <button
