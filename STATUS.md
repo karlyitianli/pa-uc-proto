@@ -4,7 +4,7 @@ Updated: Dec 7, 2026
 
 ## Done
 - Sign-in page prototype from Figma (node 44-245), dummy-data auth, dashboard stub
-- Next.js + Tailwind scaffold, live preview on GitHub Pages
+- Next.js + Tailwind scaffold, live preview at https://karls.design/pa-uc-proto/
 
 ## Open
 - Weekly certification flow (next screen)
