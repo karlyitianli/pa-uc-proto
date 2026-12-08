@@ -39,3 +39,5 @@ password `uncomplicate`. Signing in routes to the dashboard stub.
 
 The capitol photo is licensed stock; swap it for the shot in the Figma file
 when the design is finalized.
+
+Project milestones and open work live in [STATUS.md](STATUS.md).

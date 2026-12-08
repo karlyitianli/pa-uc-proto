@@ -19,7 +19,7 @@ export default function SignIn() {
       <section className="relative hidden lg:block">
         {/* Photo: Pennsylvania State Capitol, Harrisburg (stock) */}
         <img
-          src="/capitol.jpg"
+          src="capitol.jpg"
           alt="The Pennsylvania State Capitol in Harrisburg under a blue sky"
           className="absolute inset-0 h-full w-full object-cover"
         />

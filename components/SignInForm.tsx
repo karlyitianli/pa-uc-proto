@@ -1,16 +1,43 @@
 "use client";
 
-import { useActionState } from "react";
-import { signIn } from "@/app/actions";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { users } from "@/lib/fixtures";
 
 const inputCls =
   "h-10 w-full rounded border border-[#D0D5DD] bg-white px-3 text-[15px] text-[#1A1A1A] outline-none focus:border-[#0F7EE8] focus:ring-2 focus:ring-[#0F7EE8]/20";
 
 export default function SignInForm() {
-  const [error, formAction, pending] = useActionState(signIn, undefined);
+  const router = useRouter();
+  const [error, setError] = useState<string | undefined>();
+  const [pending, setPending] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setPending(true);
+    setError(undefined);
+
+    const data = new FormData(e.currentTarget);
+    const username = String(data.get("username") ?? "").trim();
+    const password = String(data.get("password") ?? "");
+
+    const user = users.find(
+      (u) =>
+        u.username.toLowerCase() === username.toLowerCase() &&
+        u.password === password
+    );
+
+    if (!user) {
+      setError("We couldn't match those details. Check your username and password and try again.");
+      setPending(false);
+      return;
+    }
+
+    router.push("/dashboard/");
+  }
 
   return (
-    <form action={formAction} className="w-[320px] max-w-full">
+    <form onSubmit={onSubmit} className="w-[320px] max-w-full">
       <h1 className="text-[26px] font-medium text-[#1A1A1A]">Sign in</h1>
 
       <label htmlFor="username" className="mt-[50px] block text-[16px] text-[#4A4A4A]">
