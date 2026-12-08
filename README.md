@@ -6,10 +6,6 @@ The system is famously hard to use at the exact moment people can least afford
 friction. This project reimagines the claimant experience end to end: filing,
 weekly certifications, appeal navigation, and the path back to work.
 
-## Working title
-
-**Uncomplicate.** The pitch is that filing a claim should be uncomplicated.
-
 ## Roadmap (draft)
 
 - [ ] Map the current claimant journey and its failure points
