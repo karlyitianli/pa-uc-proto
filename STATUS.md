@@ -3,6 +3,7 @@
 Updated: Dec 8, 2026
 
 ## Done
+- Inter font stack with system fallback (shadcn init had dropped the font family)
 - shadcn/ui adopted: components.json + Button/Input/Label/Checkbox primitives in components/ui/, theme tokens in app/globals.css mapped to the shipped palette (blue #0F7EE8 primary, green #2A9D63 success variant, borders #D0D5DD/#E4E7EC, error #B42318, radius 4px); sign-in + create-account migrated onto the primitives, visuals unchanged
 - Sign-in page prototype from Figma (node 44-245), dummy-data auth, dashboard stub
 - Create-account page (/create-account) matching sign-in style; sign-in's green CTA links to it
